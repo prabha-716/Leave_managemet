@@ -96,6 +96,7 @@ public class AuthController {
 
             LoginResponseDto response = new LoginResponseDto();
             response.setToken(token);
+            response.setRole(user.getRole().name());
             return ResponseEntity.ok(response);
 
         } catch (Exception e) {

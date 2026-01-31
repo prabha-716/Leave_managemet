@@ -10,6 +10,9 @@ export const login = async (email: string, password: string) => {
         console.log("LOGIN RESPONSE:", res.data);
 
         localStorage.setItem("token", res.data.token);
+        localStorage.setItem("role",res.data.Role);
+        localStorage.setItem("email",email);
+        localStorage.setItem("name",res.data.name);
         return res.data;
 
     } catch (err: any) {

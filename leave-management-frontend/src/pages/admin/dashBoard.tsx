@@ -1,7 +1,16 @@
-import { withAuth } from "@/utils/withAuth";
+import ProfileMenu from "@/components/profileMenu";
 
-function AdminDashboard() {
-    return <h1 className="p-6 text-xl">Admin Dashboard</h1>;
+export default function AdminDashboard() {
+    return (
+        <div>
+            <header className="flex justify-between items-center p-4 border-b">
+                <h1 className="text-xl font-bold">Admin Dashboard</h1>
+                <ProfileMenu/>
+            </header>
+
+            <main className="p-4">
+                Admin content here
+            </main>
+        </div>
+    );
 }
-
-export default withAuth(AdminDashboard, "ADMIN");

@@ -10,8 +10,15 @@ export default function Login() {
 
     const handleLogin = async () => {
         try {
-            await login(email, password);
-            router.push("admin/DashBoard");
+            const data= await login(email, password);
+            console.log(email);
+            console.log(password);
+            console.log(data.Role);
+            if(data.Role == "ADMIN"){
+                router.push("/admin/dashBoard");
+            }else if(data.Role == "EMPLOYEE"){
+                router.push("/employee/dashBoard");
+            }
         } catch {
             alert("Invalid credentials");
         }

@@ -23,7 +23,7 @@ public class LeaveRequestController {
         this.service = service;
     }
 
-    @PostMapping
+    @PostMapping("/applyLeave")
     @PreAuthorize("hasRole('EMPLOYEE')")
     public ResponseEntity<LeaveRequest> apply(Authentication auth, RequestEntity<LeaveRequestDto> request){
         LeaveRequestDto dto = request.getBody();
@@ -42,6 +42,7 @@ public class LeaveRequestController {
         return ResponseEntity.ok(service.allLeaves());
     }
     @PutMapping("/{id}/approve")
+
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<LeaveRequest> approve(@PathVariable Long id) {
         return ResponseEntity.ok(service.approve(id));
